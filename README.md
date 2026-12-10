@@ -4,7 +4,7 @@
 
 A coding agent can draft a port of an old networking layer in days. Proving the new code behaves like the old code is the slow part. CutoverKit is a small Swift package for that proof, modelled on how Anthropic moved its Messages API from Python to Rust ([Anthropic, 25 Nov 2026](https://www.anthropic.com/research/migrating-api-to-rust)).
 
-Article: (added after publish)
+Article: [An Agent Can Draft Your iOS Rewrite Fast. Proving It’s the Same Is the Real Job.](https://medium.com/@er.rajatlakhina/an-agent-can-draft-your-ios-rewrite-fast-proving-its-the-same-is-the-real-job-f54dcb696fa4)
 
 ![The demo app on an iPhone Simulator: parity by build on the left, the cutover timeline on the right](Demo/Screenshots/combined.png)
 
@@ -181,7 +181,7 @@ For the exact version in this repository, on a Mac with Xcode 27.2 (27B52), Swif
 - `rm -rf .build && swift build -Xswiftc -warnings-as-errors`, then `swift build --build-tests -Xswiftc -warnings-as-errors`: both clean, no warnings.
 - `swift test --no-parallel`: 75 tests in 6 suites passed (59 in `CutoverKitTests`, 16 in `CutoverSampleTests`).
 - `Scripts/simulator-run.sh Debug`: built `Demo.xcodeproj`, created a fresh iPhone 18 Pro simulator on iOS 27.2, launched both screens at the top and scrolled to the end, confirmed the app was still running after each launch, saved the four screenshots in `Demo/Screenshots/`, and deleted the simulator. `combined.png` is `parity.png` and `cutover.png` scaled to 640 px wide, corners rounded, side by side on a grey canvas with two labels (Python PIL); no other edits.
-- CI (`.github/workflows/ci.yml`) runs the same commands with the newest Xcode installed on GitHub's `macos-26` image, whose toolchain may differ from the one above. CI result for this commit: (added after push).
+- CI (`.github/workflows/ci.yml`) runs the same commands with the newest Xcode installed on GitHub's `macos-26` image, whose toolchain may differ from the one above. CI result: both jobs (library, demo-on-simulator) passed on the initial commit `5091c53` ([run](https://github.com/rajatslakhina/migration-cutover-parity-article-demo/actions/runs/48543289513)).
 
 ## Sources
 
